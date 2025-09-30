@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irys: Programmable Data FAQ</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom turquoise color -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'irys-turquoise': '#20C997', // A vibrant cyan-green shade
+                        'irys-dark': '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            background-color: #f1f5f9; /* Light slate background */
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styling for the details/summary accordion element */
+        details summary {
+            list-style: none; /* Hide default triangle icon */
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, color 0.2s;
+            position: relative;
+        }
+        /* Custom arrow icon for the summary */
+        details summary::after {
+            content: '+';
+            font-weight: 700;
+            position: absolute;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s;
+        }
+        /* Rotate arrow and change background when details is open */
+        details[open] summary::after {
+            content: '-';
+        }
+        details[open] summary {
+            background-color: #e2e8f0; /* Lighter background when open */
+            color: #1e293b;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        .answer-content {
+            padding: 1.5rem;
+            background-color: white;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .section-header {
+            border-left: 8px solid;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-irys-turquoise shadow-lg p-6 md:p-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+                Irys Programmable Data
+            </h1>
+            <p class="mt-2 text-xl md:text-2xl font-light text-white opacity-90">
+                Quick Answers on Datachains, IrysVM, and Decentralized Storage
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8 space-y-12">
+
+        <!-- CORE QUESTIONS SECTION -->
+        <section class="space-y-6">
+            <h2 class="section-header text-2xl md:text-3xl font-bold pl-4 text-irys-dark border-irys-turquoise">
+                Core Irys Concepts
+            </h2>
+
+            <div id="core-qa" class="space-y-4">
+                <!-- Q1 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q1 — What is Irys?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            A blockchain built for programmable data: cheap on-chain storage plus native execution and verifiability.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Irys is a programmable datachain — a blockchain designed not just to store large amounts of data affordably, but to make that data active: verifiable, addressable, and directly usable by smart contracts via a native VM (IrysVM). It combines a multi-ledger storage lifecycle (Submit → Publish and more term ledgers later), on-chain verifiability mechanisms (ingress proofs, sampling), and a consensus design that reduces centralization risks while stabilizing storage pricing for developers. The result is a network where data carries embedded properties (ownership, access rules, royalties) and can be executed against cheaply and predictably.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> An NFT image stored on Irys can automatically enforce royalties when resold — not just sit in storage.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q2 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q2 — How is Irys different from regular blockchains (Ethereum, Solana) and first-gen datachains?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Unlike execution chains or first-gen datachains, Irys is built to store and run logic on data affordably and verifiably.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Traditional execution blockchains prioritize computation and make storage costly; early datachains prioritized cheap storage but left data static and hard to use. Irys unifies both: it’s optimized for storage and for execution through IrysVM, so smart contracts can directly and cheaply operate on on-chain data. It also adds verifiability (matrix packaging, ingress proofs), multi-ledger lifecycle for data, pricing stability via miner price reporting + EMA, and anti-centralization mechanics (stake-activated mining, hashpower caps) that first-gen datachains generally lack.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> On Ethereum, storing 1MB is crazy expensive. On Arweave (a datachain), you can store it but it just sits. On Irys, that 1MB file can trigger logic (like “expire after 30 days”).
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q3 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q3 — What is a datachain?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            A blockchain optimized for cheap, permanent data storage.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> A datachain is a blockchain purpose-built for storing large volumes of data on-chain at much lower cost than execution chains. It trades expensive on-chain computation for efficient, persistent storage. Early datachains solved the cost problem but left data passive and often fragmented from smart contract execution; Irys builds on that concept but makes the data programmable and verifiable.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Uploading a 100MB game file — impossible on Ethereum, but manageable on a datachain.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q4 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q4 — Why was Irys created? (the core problems it solves)</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            To make on-chain data useful, reliable, and affordable — without centralization or unpredictable costs.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Irys was designed to solve four pain points: fragmented and complex storage stacks (developer overhead), static data that can’t interact with applications, centralization risk in first-gen datachains, and unpredictable storage costs that prevent planning. By integrating storage + execution, adding verifiability and anti-centralization rules, and stabilizing pricing with miner-reported USD/IRYS + EMA, Irys targets those blockers so builders can scale reliably.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A developer trying to build Spotify-on-chain struggles with storage cost swings; Irys gives stable, predictable pricing.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q5 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q5 — What is Irys’s multi-ledger architecture (Submit Ledger vs Publish Ledger)?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Data moves Submit → Publish: temporary validation first, then verified permanent storage.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Data first enters the Submit Ledger — a temporary validation area where uploads are ingressed and initial proofs are recorded. After verification, data is promoted to the Publish Ledger, where it becomes permanent and gains verifiability (ingress proofs, embedded metadata). This lifecycle supports efficiency (fast temporary handling) plus trust (permanent, provable storage), and the protocol is built to add more term ledgers later for tailored short/long retention policies.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Uploading a video: it first sits in Submit, then verified + locked forever in Publish.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q6 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q6 — What are term ledgers and why do they matter?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Configurable ledgers for different storage terms (short vs permanent), letting Irys evolve with demand.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Term ledgers are additional ledgers with different retention or access characteristics (e.g., short-term caching vs long-term archival). Irys starts with two ledgers but allows new ledgers to be added as needs evolve, letting the network adapt to different use cases and economics without redesigning the core protocol. That flexibility helps scale and keeps costs aligned to actual usage.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A Twitter-like app uses a 30-day ledger for posts, but an academic archive uses permanent storage.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q7 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q7 — How does Irys make data programmable?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Data carries rules/metadata that IrysVM can execute—making stored data do stuff.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Irys attaches executable metadata and cryptographic proofs to data when it’s promoted to the Publish Ledger. Through IrysVM, smart contracts can read that metadata and trigger logic (ownership enforcement, royalties, access control, etc.) directly on-chain. Because storage and execution are native to one network and processed on separate lanes, this programmability is both cheap and predictable.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A PDF uploaded with “can only be opened by wallet X” rule — enforced automatically.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q8 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q8 — What is IrysVM and why does it matter?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            The VM that lets smart contracts directly and cheaply run logic on Irys data.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> IrysVM is the native virtual machine that allows smart contracts to access and operate on Irys data ledgers directly. It functions like an EVM but is engineered for tight, low-cost integration with the data layer. IrysVM enables embedded properties to be enforced on-chain (royalties, access checks), avoids the high storage-costs of execution chains, and uses separate processing lanes so storage demand doesn’t spike compute transaction costs. That lowers complexity and expense for developers building data-centric apps.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A contract that checks: “Does this certificate file exist in Publish Ledger?” before approving a loan.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q9 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q9 — What is verifiability on Irys and why is it important?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Verifiability = provable origin, integrity, and availability so stored data is trustworthy.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Verifiability ensures data origin, integrity, and availability across users, miners, and applications. Irys enforces verifiability through ingress proofs (Merkle roots, metadata), Matrix Packaging (unique cryptographic partitioning), and randomized sampling challenges to make sure miners actually store unique copies. Verifiability builds trust: permanent storage claims become provable, not optimistic. That’s essential when apps rely on data for legal, financial, or governance decisions.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A music file can prove it’s the exact original uploaded by the artist, not a fake copy.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q10 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q10 — What is Matrix Packaging?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            A cryptographic packing method that forces miners to store real, unique copies of data.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Matrix Packaging is the protocol method for partitioning and cryptographically binding stored data so miners must store unique, provable copies rather than re-computing or duplicating on demand. It embeds distinct cryptographic properties in each partition, creating economic incentives for miners to actually hold the data (not cheat). This makes storage provable and economically viable while preventing lazy or adversarial behaviors.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A miner can’t just pretend to store a movie — cryptographic partitions prove they actually have it.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q11 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q11 — What are ingress proofs?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            A cryptographic receipt proving data was uploaded and recorded in the Submit Ledger.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> An ingress proof is a cryptographic record showing that data was uploaded and included in the Submit Ledger (e.g., a Merkle root plus metadata). It ties the uploader, miner, partition, and timestamp together, establishing accountability and a verifiable upload trail. Ingress proofs are used later to prove a piece of data’s authenticity and chain of custody when it’s promoted to Publish.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> When you upload a file, you get a Merkle root proof showing who stores it and when.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q12 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q12 — How does Irys ensure data availability over time?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Periodic randomized challenges + unique packaging prove miners actively store and can serve data.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Miners undergo randomized sampling challenges where they must return valid hashes of specific data ranges and timestamped responses. These checks prove miners still hold accessible copies. Combined with Matrix Packaging (ensuring unique storage) and ingress proofs (tracking responsibility), the sampling system discourages neglect and ensures the network can retrieve data when needed.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Miner storing a movie gets pinged randomly — must return proof within seconds or lose rewards.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q13 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q13 — How does Irys prevent centralization of storage power?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Stake-activated mining + a 10% hashpower cap and economic disincentives keep power distributed.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Irys uses a hybrid consensus with stake-activated mining and explicit limits: miners must stake to activate mining addresses, and the protocol enforces that no address controls more than 10% of total mining hashpower. Adding partitions to an existing address is cheaper than creating new addresses, removing incentives to split operations across many addresses. Together those mechanics spread control, reduce single-actor domination, and make collusion economically unattractive.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Even a huge miner farm can’t control more than 10% of hashpower, so small miners stay relevant.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q14 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q14 — How does Irys stabilize storage pricing?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Miner price reports + an EMA create predictable on-chain storage prices; inaccurate reports get penalized.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Each block includes miners’ USD/IRYS price estimates. The network tracks these and computes an Exponential Moving Average (EMA) to smooth fluctuations, yielding predictable storage costs. Miners are incentivized to report accurate estimates because wildly inaccurate reports can lead to block rejection by peers, aligning incentives around truthful pricing. This reduces volatility and helps developers budget reliably.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A dApp building Wikipedia-on-chain knows storing 1MB will always cost around $X, not $X ± 50%.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q15 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q15 — How does Irys reduce developer complexity?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Native storage + execution + gateway indexing = fewer moving parts for developers.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> By combining data storage and execution in one protocol (with IrysVM) and separating storage and execution processing lanes, Irys removes the need to glue multiple systems (offchain storage, bridges, indexing services) together. Developers can store data, attach properties, and write smart contracts that operate on that data natively and cheaply — lowering integration, latency, and operational costs. The Irys Gateway also provides indexed, queryable access (GraphQL/REST), further simplifying app development.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Instead of using Arweave for storage + Ethereum for logic + IPFS for queries, devs use Irys only.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q16 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q16 — What are embedded properties on data? Give examples.</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            On-chain metadata (ownership, access, royalties) that make data enforceable and actionable.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Embedded properties are programmable metadata attached to data on the Publish Ledger that define how it behaves: ownership (wallet addresses), access permissions (who can read/use), royalty rules (automatic monetization), encryption policies, and interaction rules (how other apps can reference it). Because these properties are on-chain and verifiable, smart contracts can automatically enforce them without offchain oracles. That enables native rights management, automated payments, and controlled access flows.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A photo with royalties built-in: every resale auto-pays 10% to the photographer.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q17 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q17 — What is the Irys Gateway and how does it serve data?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            An indexed API layer (GraphQL/REST) with caching that makes data discovery and retrieval fast and reliable.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> The Irys Gateway indexes transaction metadata and bundle contents for fast access, exposing GraphQL and REST endpoints for custom queries and metadata tags. For serving, it checks a local cache first, then an optimistic network cache, and finally fetches from miners if needed. This layered approach keeps retrieval fast and resilient while maintaining correctness and integrity through proofs.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A dApp can instantly query “all files tagged #sports” using GraphQL.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q18 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q18 — What are practical use cases for programmable data on Irys?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            NFTs + royalties, access control, verifiable logs, credentials, and data marketplaces — all enforceable on-chain.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Examples include: on-chain NFTs with automatic royalty enforcement; access-controlled content (pay-to-view, subscription gates enforced on-chain); verifiable supply-chain documents; tamper-proof audit trails and logs; dynamic on-chain credentials (certificates that expire or update); and decentralized data marketplaces where data carries monetization rules. Any app that needs trustworthy, enforceable data semantics benefits from Irys.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> A university issues a diploma NFT that auto-verifies and can’t be faked.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q19 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q19 — How are miners incentivized to store unique data rather than cheat?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Cryptographic proofs + sampling checks + economic rewards/penalties make honest storage the best play.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Matrix Packaging makes uniqueness provable, while randomized sampling requires miners to produce valid, timely hashes of stored partitions. Economic incentives (rewards for correct storage and penalties/rejection for bad blocks or missing proofs) plus ingress proofs tying responsibility to partitions combine to make honest storage the rational strategy. Recomputing data on demand or duplicating cheaply becomes economically unattractive.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> Miner who deletes data fails sampling → loses stake + rewards, so it’s cheaper to store honestly.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- Q20 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">Q20 — How does Irys scale and keep costs predictable as storage needs grow?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Separate lanes + term ledgers + EMA pricing + gateway indexing let growth happen without wild cost swings.
+                        </div>
+                        <p class="text-base mb-4">
+                            <strong>Detailed:</strong> Irys separates storage and execution lanes to avoid competition for blockspace; uses term ledgers so different retention needs don’t all pay the same price; stabilizes pricing with miner price reporting and an EMA; and relies on the Gateway for efficient indexing and caching. Together these architectural choices let the network grow storage capacity while keeping transaction and storage costs stable and predictable for developers.
+                        </p>
+                        <p class="text-sm border-l-4 border-gray-300 pl-3 italic">
+                            <strong>Example:</strong> As more users upload videos, execution gas fees don’t rise — lanes are separated, costs stay stable.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+
+        <!-- COMMUNITY CONTRIBUTION SECTION -->
+        <section class="space-y-6 pt-8">
+            <h2 class="section-header text-2xl md:text-3xl font-bold pl-4 text-irys-dark border-irys-turquoise">
+                Irys Community & Contribution
+            </h2>
+
+            <div id="contribution-qa" class="space-y-4">
+
+                <!-- C1 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">1. How can I start contributing to the Irys community?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Join the Irys Discord, connect with others, and start engaging authentically.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> You can begin by joining the official Irys Discord. Inside, you’ll meet Iryna—the community agent who guides members toward meaningful contributions. Start by introducing yourself, exploring regional channels, and engaging in conversations. You don’t need to be an expert; what matters is showing up authentically—sharing ideas, supporting others, and growing together. Over time, you can amplify Irys content, create memes or articles, and even collaborate on community projects.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C2 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">2. What does “Communicate & Connect” mean in practice?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Talk, share, listen, and build real connections—not just noise.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> It means going beyond surface-level chatting. You should share your ideas, ask meaningful questions, and engage in debates that help everyone learn. True connection comes from listening to others, supporting fellow members, and building relationships. The goal isn’t to spam or chase numbers—it’s to make real, valuable contributions and be present in community events where collaboration happens.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C3 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">3. Why is amplifying Irys content important?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Because it expands Irys’ reach and spreads programmable data to more people.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Irys is pioneering permanent, programmable data, but its reach depends on us—the community. By liking, sharing, commenting, and quote-tweeting Irys posts, you help extend visibility to new audiences. Early engagement especially boosts momentum, and humor or creative takes make Irys content even more relatable. It’s not just marketing; it’s collective storytelling that helps the mission spread.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C4 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">4. What type of content should I create?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Memes, designs, or writings that are authentic, polished, and aligned with Irys’ mission.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Content should be authentic, aligned with Irys’ vision, and creatively engaging. Memes are powerful for turning complex topics like data provenance into fun, shareable moments. If you’re into design, stick to Irys branding for polished work. Writers should focus on quality—unique insights, strong takes, and thoughtful explanations. The rule of thumb: don’t force it. Create what feels natural while supporting Irys’ mission.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C5 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">5. How can I collaborate with others in the Irys community?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Use Discord to share ideas, team up, and support each other’s strengths.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Collaboration starts with asking: “How can my skills help Irys?” Once you identify your strengths—be it design, writing, technical knowledge, or community building—you can team up with other members. The Discord is the best place to brainstorm and crowdsource ideas. Don’t be afraid to ask for support; the team and community are there to help you execute your vision. Innovation thrives when we work together.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C6 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">6. Who are the Sprites in the Irys ecosystem?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            They’re the mascots—guardians of data and community cheerleaders.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Sprites are the charming mascots of Irys—ancient guardians of programmable data. They were the first to witness Iryna’s rise and now serve as community companions. Their role is to welcome new members, spread positivity, and keep the community space warm and inviting. Sprites embody the spirit of Irys: protective, fun, and supportive.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C7 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">7. How do I find my regional Irys community?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Join your local Telegram, X, or Discord channel to connect with peers in your region.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Irys has a growing global presence with official Telegram, X (Twitter), and Discord regional channels. Whether you’re in China, Korea, Indonesia, Russia, Ukraine, or Turkey, there’s a space where you can interact in your own language and connect with local peers. Simply visit the Discord region hub or check the provided links to join your country’s group. Being part of a regional community helps you stay updated and collaborate locally.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- C8 -->
+                <details class="shadow-lg bg-white rounded-xl overflow-hidden hover:shadow-xl transition duration-300 ease-in-out">
+                    <summary class="font-semibold text-lg text-irys-dark">8. Why does Irys emphasize authenticity in contributions?</summary>
+                    <div class="answer-content text-gray-700">
+                        <div class="mb-4 p-3 bg-irys-turquoise/10 rounded-lg border border-irys-turquoise/30">
+                            <strong class="text-irys-turquoise block mb-1">Short Answer:</strong>
+                            Because real voices matter more than forced or generic content.
+                        </div>
+                        <p class="text-base">
+                            <strong>Long Answer:</strong> Because forced or generic content doesn’t resonate. The Irys mission is built on real community energy—unique takes, thoughtful insights, and genuine voices. Simply reposting AI-generated blurbs without your input adds no value. But if you share your perspective or creativity, it strengthens the collective narrative and inspires others. Authenticity is what makes contributions impactful.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 p-6 text-gray-500 text-sm border-t border-gray-300">
+            <p>&copy; 2025 Irys Knowledge Base. All rights reserved.</p>
+        </footer>
+    </main>
+
+</body>
+</html>
